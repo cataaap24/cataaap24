@@ -1,19 +1,24 @@
-name: Generate Pacman
+name: Serpiente de contribuciones
 
 on:
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: abozanona/pacman-contribution-graph@main
+      - uses: Platane/snk@v3
         with:
-          github_user_name: cataaap24
-      - uses: crazy-max/ghaction-github-pages@v3
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#ff7ac8&color_dots=#ebe4ff,#c9b3ff,#a585ec,#7d55d1,#4b2a8f
+            dist/snake-dark.svg?color_snake=#ff7ac8&color_dots=#1e1435,#3d2575,#6b47b8,#8f6ae0,#c9b3ff
+      - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
