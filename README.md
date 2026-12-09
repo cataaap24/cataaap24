@@ -81,6 +81,4 @@
   <img src="./assets/footer.svg" width="100%" alt="Gracias por visitar" />
 </p>
 
-<p align="center">
-  <i>"Programar es como armar una coreografía: si la lógica tiene ritmo, el código fluye solo."</i> ✨
-</p>
+
